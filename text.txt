@@ -1,0 +1,10 @@
+travel-roulette/
+├── index.html
+├── style.css
+├── script.js
+├── data/
+│   ├── cities.json
+│   └── monthly_data.json
+├── assets/
+│   └── (图片资源)
+└── README.md

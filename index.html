@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游目的地随机选择器</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-globe-asia"></i> 随机旅游目的地选择器</h1>
+            <p class="subtitle">每月精选 · 随机发现 · 完整规划</p>
+        </header>
+
+        <main>
+            <!-- 选择区域 -->
+            <section class="selection-section">
+                <div class="month-selector">
+                    <h2><i class="fas fa-calendar-alt"></i> 选择旅行月份</h2>
+                    <div class="month-grid">
+                        <div class="month" data-month="1">1月<br>冬季旅行</div>
+                        <div class="month" data-month="2">2月<br>春节假期</div>
+                        <div class="month" data-month="3">3月<br>早春踏青</div>
+                        <div class="month" data-month="4">4月<br>春暖花开</div>
+                        <div class="month" data-month="5">5月<br>最佳旅行月</div>
+                        <div class="month" data-month="6">6月<br>初夏时光</div>
+                        <div class="month" data-month="7">7月<br>暑假开始</div>
+                        <div class="month" data-month="8">8月<br>避暑旅行</div>
+                        <div class="month" data-month="9">9月<br>秋高气爽</div>
+                        <div class="month" data-month="10">10月<br>黄金十月</div>
+                        <div class="month" data-month="11">11月<br>深秋美景</div>
+                        <div class="month" data-month="12">12月<br>年末之旅</div>
+                    </div>
+                    <div class="random-month">
+                        <button id="randomMonthBtn"><i class="fas fa-random"></i> 随机选择月份</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 轮盘区域 -->
+            <section class="roulette-section">
+                <h2><i class="fas fa-compass"></i> 目的地随机轮盘</h2>
+                <div class="roulette-container">
+                    <canvas id="rouletteCanvas"></canvas>
+                    <div class="roulette-center">
+                        <div class="pointer"></div>
+                        <button id="spinBtn" class="spin-btn">
+                            <i class="fas fa-play"></i> 开始旋转
+                        </button>
+                        <div class="result-display">
+                            <span id="selectedCity">等待选择</span>
+                            <span id="selectedMonth"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="roulette-controls">
+                    <button id="customSpinBtn" class="custom-spin">
+                        <i class="fas fa-dice"></i> 完全随机（月份+城市）
+                    </button>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2><i class="fas fa-map-marked-alt"></i> 为您生成的旅行方案</h2>
+                
+                <div class="destination-header">
+                    <h3 id="destinationTitle"></h3>
+                    <div class="tags" id="destinationTags"></div>
+                </div>
+
+                <!-- 标签页导航 -->
+                <div class="tab-nav">
+                    <button class="tab-link active" data-tab="budget"><i class="fas fa-money-bill-wave"></i> 预算估算</button>
+                    <button class="tab-link" data-tab="itinerary"><i class="fas fa-route"></i> 每日行程</button>
+                    <button class="tab-link" data-tab="visualization"><i class="fas fa-chart-line"></i> 行程可视化</button>
+                    <button class="tab-link" data-tab="checklist"><i class="fas fa-clipboard-list"></i> 详细清单</button>
+                    <button class="tab-link" data-tab="tips"><i class="fas fa-lightbulb"></i> 旅行贴士</button>
+                </div>
+
+                <!-- 标签页内容 -->
+                <div class="tab-content">
+                    <!-- 预算估算 -->
+                    <div id="budget" class="tab-pane active">
+                        <div class="budget-cards" id="budgetContent"></div>
+                    </div>
+
+                    <!-- 每日行程 -->
+                    <div id="itinerary" class="tab-pane">
+                        <div class="itinerary-container" id="itineraryContent"></div>
+                    </div>
+
+                    <!-- 行程可视化 -->
+                    <div id="visualization" class="tab-pane">
+                        <div class="charts-container">
+                            <div class="chart-box">
+                                <h4><i class="fas fa-map"></i> 整体路线图</h4>
+                                <div id="routeMap" class="chart"></div>
+                            </div>
+                            <div class="chart-box">
+                                <h4><i class="fas fa-chart-bar"></i> 每日距离柱状图</h4>
+                                <div id="distanceChart" class="chart"></div>
+                            </div>
+                            <div class="chart-box">
+                                <h4><i class="fas fa-chart-area"></i> 海拔变化图</h4>
+                                <div id="elevationChart" class="chart"></div>
+                            </div>
+                            <div class="chart-box">
+                                <h4><i class="fas fa-timeline"></i> 时间线图</h4>
+                                <div id="timelineChart" class="chart"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 详细清单 -->
+                    <div id="checklist" class="tab-pane">
+                        <div class="checklist-container" id="checklistContent"></div>
+                    </div>
+
+                    <!-- 旅行贴士 -->
+                    <div id="tips" class="tab-pane">
+                        <div class="tips-container" id="tipsContent"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="generatePDF" class="action-btn">
+                        <i class="fas fa-file-pdf"></i> 生成PDF行程单
+                    </button>
+                    <button id="shareBtn" class="action-btn">
+                        <i class="fas fa-share-alt"></i> 分享行程
+                    </button>
+                    <button id="newSelection" class="action-btn">
+                        <i class="fas fa-redo"></i> 重新选择
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>数据来源：各旅游平台公开信息整理 | 随机生成算法保证完全随机选择</p>
+            <p class="disclaimer">注：预算和行程为估算值，实际请根据情况调整</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

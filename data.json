@@ -1,0 +1,28 @@
+[
+  {
+    "name": "北京市",
+    "province": "北京",
+    "latitude": 39.9042,
+    "longitude": 116.4074,
+    "description": "中国的首都，历史文化名城",
+    "seasons": {
+      "spring": "春季适宜游览故宫、颐和园",
+      "summer": "夏季可参观长城、避暑山庄",
+      "autumn": "秋季香山红叶最美",
+      "winter": "冬季可体验冰雪活动"
+    }
+  },
+  {
+    "name": "杭州市",
+    "province": "浙江",
+    "latitude": 30.2741,
+    "longitude": 120.1551,
+    "description": "人间天堂，西湖美景",
+    "seasons": {
+      "spring": "春季西湖苏堤春晓",
+      "summer": "夏季曲院风荷",
+      "autumn": "秋季满陇桂雨",
+      "winter": "冬季断桥残雪"
+    }
+  }
+]
